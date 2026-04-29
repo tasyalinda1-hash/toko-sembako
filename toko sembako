@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+
+<html class="light" lang="id"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Toko Sembako DAN 27 - SPA</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-low": "#f3f3f3",
+                        "surface-tint": "#b62506",
+                        "on-primary-container": "#fffbff",
+                        "on-background": "#1a1c1c",
+                        "on-tertiary-fixed-variant": "#004d67",
+                        "secondary-fixed-dim": "#ffb4a4",
+                        "inverse-surface": "#2f3131",
+                        "surface-container-high": "#e8e8e8",
+                        "on-secondary-fixed-variant": "#7d2c1b",
+                        "surface-bright": "#f9f9f9",
+                        "on-surface": "#1a1c1c",
+                        "on-error-container": "#93000a",
+                        "on-secondary": "#ffffff",
+                        "primary-fixed-dim": "#ffb4a4",
+                        "background": "#f9f9f9",
+                        "tertiary": "#006385",
+                        "inverse-on-surface": "#f1f1f1",
+                        "on-primary-fixed-variant": "#8d1600",
+                        "on-surface-variant": "#5b403b",
+                        "error": "#ba1a1a",
+                        "surface-container": "#eeeeee",
+                        "surface-dim": "#dadada",
+                        "primary-fixed": "#ffdad3",
+                        "tertiary-container": "#007ea7",
+                        "primary": "#b22204",
+                        "primary-container": "#d63c1e",
+                        "on-primary-fixed": "#3e0500",
+                        "on-primary": "#ffffff",
+                        "surface-container-highest": "#e2e2e2",
+                        "outline-variant": "#e3beb6",
+                        "secondary": "#9c4230",
+                        "error-container": "#ffdad6",
+                        "secondary-fixed": "#ffdad3",
+                        "tertiary-fixed": "#c2e8ff",
+                        "on-secondary-container": "#762616",
+                        "on-tertiary-fixed": "#001e2c",
+                        "secondary-container": "#ff8f77",
+                        "surface": "#f9f9f9",
+                        "on-tertiary": "#ffffff",
+                        "tertiary-fixed-dim": "#76d1ff",
+                        "surface-variant": "#e2e2e2",
+                        "on-error": "#ffffff",
+                        "on-secondary-fixed": "#3e0500",
+                        "surface-container-lowest": "#ffffff",
+                        "inverse-primary": "#ffb4a4",
+                        "outline": "#8f7069",
+                        "on-tertiary-container": "#fbfcff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "fontFamily": {
+                        "headline": ["Inter"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        
+        .view-section { display: none; }
+        .view-section.active { display: block; }
+
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; }
+        ::-webkit-scrollbar-thumb { background: #e3beb6; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #8f7069; }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body selection:bg-primary-fixed selection:text-on-primary-fixed">
+<!-- HOME VIEW -->
+<div class="view-section active" id="home-view">
+<header class="fixed top-0 w-full z-50 bg-white/80 backdrop-blur-md shadow-sm">
+<nav class="flex justify-between items-center px-4 md:px-8 py-3 w-full max-w-7xl mx-auto">
+<div class="flex items-center gap-8 flex-1">
+<a class="text-xl font-black italic tracking-tighter text-primary whitespace-nowrap" href="javascript:void(0)" onclick="navigateTo('home')">
+                    Toko Sembako DAN 27
+                </a>
+<div class="hidden md:flex flex-1 max-w-md relative group">
+<input class="w-full bg-surface-container-high rounded-full py-2 px-10 border-none focus:ring-2 focus:ring-primary text-sm transition-all focus:outline-none" onkeypress="if(event.key==='Enter'){alert('Mencari: '+this.value)}" placeholder="Cari sembako murah..." type="text"/>
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+</div>
+</div>
+<div class="hidden lg:flex items-center gap-6 mx-4 font-sans text-sm font-medium tracking-tight">
+<a class="text-primary border-b-2 border-primary pb-1" href="#">Sembako</a>
+<a class="text-zinc-600 hover:text-primary transition-all duration-200" href="#">Promo</a>
+</div>
+<div class="flex items-center gap-4">
+<a class="relative hover:opacity-80 transition-all duration-200 active:scale-95 text-zinc-600 cursor-pointer" onclick="alert('Keranjang dibuka')">
+<span class="material-symbols-outlined">shopping_cart</span>
+<span class="absolute -top-1 -right-1 bg-primary text-white text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center">0</span>
+</a>
+<a class="hover:opacity-80 transition-all duration-200 active:scale-95 text-zinc-600 cursor-pointer">
+<span class="material-symbols-outlined">notifications</span>
+</a>
+<a class="hover:opacity-80 transition-all duration-200 active:scale-95 text-zinc-600 cursor-pointer">
+<span class="material-symbols-outlined">person</span>
+</a>
+</div>
+</nav>
+</header>
+<main class="pt-20">
+<section class="max-w-7xl mx-auto px-4 md:px-8 mb-12 mt-8">
+<div class="relative overflow-hidden rounded-xl bg-surface-container-low min-h-[400px] flex items-center">
+<div class="absolute inset-0 z-0">
+<img alt="Modern high-end grocery store" class="w-full h-full object-cover opacity-90 mix-blend-overlay" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAjmsNwq1KtylD6rsqF2AzJoggRViXM_ra1LtiqnzngBB-TrZ02LfC-cE8oshWXEh_--wOQVx-TzQczZGl3CZwV5HpVnbz7nO9yxYFj8CWxKAufYut0A2KdvRjrulrUfLAqpOs8P_4-AKuZSTWZ3B_JGptFgJFk59_HCkpBvC65FdluZOOREuYHZ8auFG2UTnCVSjSXvW_MKtSkkSdomY_3v5OvfkePTj5SlHbfbPG2WP7V18Tp5DhhnVPW1lg5RSLqpYfoE1Je6xM"/>
+<div class="absolute inset-0 bg-gradient-to-r from-background via-background/40 to-transparent"></div>
+</div>
+<div class="relative z-10 px-8 md:px-16 max-w-2xl">
+<h1 class="text-5xl md:text-6xl font-black text-on-surface tracking-tighter leading-tight mb-4">
+                        Belanja Sembako <br/> <span class="text-primary">Jadi Mudah</span>
+</h1>
+<p class="text-xl text-on-surface-variant mb-8 font-medium">
+                        Murah • Lengkap • Antar ke Rumah
+                    </p>
+<button class="inline-block bg-gradient-to-br from-primary to-primary-container text-white px-8 py-4 rounded-lg font-bold text-lg shadow-lg hover:opacity-90 transition-all active:scale-95" onclick="window.scrollTo(0, document.body.scrollHeight/2)">Belanja Sekarang</button>
+</div>
+</div>
+</section>
+<section class="max-w-7xl mx-auto px-4 md:px-8 mb-16">
+<div class="flex items-center justify-between mb-6">
+<h2 class="text-2xl font-bold tracking-tight">Kategori Populer</h2>
+<a class="text-primary font-semibold text-sm hover:underline cursor-pointer">Lihat Semua</a>
+</div>
+<div class="flex gap-6 overflow-x-auto hide-scrollbar pb-4">
+<div class="flex flex-col items-center gap-3 min-w-[80px] cursor-pointer group" onclick="alert('Kategori dipilih')">
+<div class="w-16 h-16 rounded-full bg-surface-container-highest flex items-center justify-center group-hover:bg-primary-fixed transition-colors">
+<span class="material-symbols-outlined text-primary text-3xl">grass</span>
+</div>
+<span class="text-xs font-bold uppercase tracking-widest text-on-surface-variant">Beras</span>
+</div>
+<!-- Other categories clipped for brevity - keeping original count visually -->
+<div class="flex flex-col items-center gap-3 min-w-[80px] cursor-pointer group" onclick="alert('Kategori dipilih')">
+<div class="w-16 h-16 rounded-full bg-surface-container-highest flex items-center justify-center group-hover:bg-primary-fixed transition-colors">
+<span class="material-symbols-outlined text-primary text-3xl">oil_barrel</span>
+</div>
+<span class="text-xs font-bold uppercase tracking-widest text-on-surface-variant">Minyak</span>
+</div>
+</div>
+</section>
+<section class="max-w-7xl mx-auto px-4 md:px-8 mb-20">
+<div class="flex items-center justify-between mb-8">
+<h2 class="text-3xl font-black tracking-tighter uppercase">Pilihan Hari Ini</h2>
+<div class="flex gap-2">
+<button class="px-4 py-1 rounded-full bg-primary text-white text-xs font-bold">Terpopuler</button>
+</div>
+</div>
+<div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+<!-- Product Card 1 -->
+<div class="bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 group flex flex-col border border-transparent hover:border-primary/20 cursor-pointer" onclick="buyProduct('Beras Pandan Wangi', 'Premium Quality (5kg)', 72500, 'https://lh3.googleusercontent.com/aida-public/AB6AXuDPcTw8v5DRKFewiyXU5Ye_zPT4ijWhFjwxP77iLQKHVxXqNiS7ki9I_sy-mmljmH1otLjv97kkr2mWY3Dpl4O7qHH5wYrojCBmy4gbhujfs5ycbm5qmPMAmkzjc43UFVT7e25yeJCcJ1A0rvfjx3xFtOLmw-1BGveEkdaCaKpZ1myXMfztbD4VPwSyyFXdLs7ld262Cx_wN7ZM2V1Ubsvijjfdz36yQKE93q9SA7fOq4mqhn-6c_UltioyClR8s0bM0lauNCEdeaw')">
+<div class="relative aspect-square overflow-hidden bg-surface-variant">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD85fFtwnZ_IaDL3V4frOhCD0Jrl4GfWWXltvlpCjbeBpCx1TZSoMUrzviEW0Y7AJlLKorvmIbkVOw-8TK2-EVYOyJWOI-AMTz-DeqC61XRkZkQplT65A1NTsgpdlJouYwF9bCezBOg5sEHvd8zDNZ9znBG3QMb8vUdXy_H9f2i0crgC1DylFGbJ4OQRQxqxrce6R8xlh3u0KkNxY0TVs9XRqo1u7R3Znz_Mhbmo6Y4T5xBDQgRFyRnKRovdVdMHiwk-61NfLnZv2c"/>
+<div class="absolute top-2 left-2 bg-primary text-white text-[10px] font-bold px-2 py-1 rounded">PROMO</div>
+</div>
+<div class="p-4 flex-1 flex flex-col">
+<h3 class="text-sm font-semibold text-on-surface line-clamp-2 mb-2 group-hover:text-primary transition-colors">Beras Premium Pandan Wangi 5kg</h3>
+<div class="mt-auto">
+<p class="text-xs text-on-surface-variant line-through">Rp 85.000</p>
+<p class="text-xl font-black text-primary">Rp 72.500</p>
+<button class="mt-3 w-full bg-surface-container-high py-2 rounded-lg text-sm font-bold flex items-center justify-center gap-2 hover:bg-primary hover:text-white transition-all" onclick="window.open('https://wa.me/6285816266229?text=Halo%20saya%20ingin%20membeli%20produk','_blank')">
+<span class="material-symbols-outlined text-lg">add_shopping_cart</span> Beli Sekarang
+                            </button>
+</div>
+</div>
+</div>
+<!-- Product Card 2 -->
+<div class="bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 group flex flex-col border border-transparent hover:border-primary/20 cursor-pointer" onclick="buyProduct('Minyak Goreng Sania', '2L Pouch', 34000, 'https://lh3.googleusercontent.com/aida-public/AB6AXuBPOYrDYmsubfZ0tOP7tnJNrbUqcIwv35o7YFwg_nWvtYP2ChDhGSX1dpjuMMxJHKh1sV-Wf240KRL1FtFrtAr2sQWbXEbqYn7W94abZkmMeDTnUOIhyN-tX_e00sSR0FqaMe2A1VcuqRYx7n5kV9KqzWnxzNYVttkAoHHGxL3XIXp4MqiQVXrRU98-bYSBgUL11VkbAMW3apkAFdThKpsvveXvcUDRpaF9kIAMIhYb-FDyJgE8DVgM6psVzHeaX2ELmKajyFBzGU4')">
+<div class="relative aspect-square overflow-hidden bg-surface-variant">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBPOYrDYmsubfZ0tOP7tnJNrbUqcIwv35o7YFwg_nWvtYP2ChDhGSX1dpjuMMxJHKh1sV-Wf240KRL1FtFrtAr2sQWbXEbqYn7W94abZkmMeDTnUOIhyN-tX_e00sSR0FqaMe2A1VcuqRYx7n5kV9KqzWnxzNYVttkAoHHGxL3XIXp4MqiQVXrRU98-bYSBgUL11VkbAMW3apkAFdThKpsvveXvcUDRpaF9kIAMIhYb-FDyJgE8DVgM6psVzHeaX2ELmKajyFBzGU4"/>
+</div>
+<div class="p-4 flex-1 flex flex-col">
+<h3 class="text-sm font-semibold text-on-surface line-clamp-2 mb-2 group-hover:text-primary transition-colors">Minyak Goreng Sania 2L Pouch</h3>
+<div class="mt-auto">
+<p class="text-xl font-black text-primary">Rp 34.000</p>
+<button class="mt-3 w-full bg-surface-container-high py-2 rounded-lg text-sm font-bold flex items-center justify-center gap-2 hover:bg-primary hover:text-white transition-all" onclick="window.open('https://wa.me/6285816266229?text=Halo%20saya%20ingin%20membeli%20produk','_blank')">
+<span class="material-symbols-outlined text-lg">add_shopping_cart</span> Beli Sekarang
+                            </button>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="max-w-7xl mx-auto px-4 md:px-8 mb-20">
+<div class="bg-primary-container text-on-primary-container p-8 md:p-12 rounded-2xl flex flex-col md:flex-row items-center gap-8 relative overflow-hidden">
+<div class="absolute right-0 top-0 w-64 h-64 bg-primary rounded-full -translate-y-1/2 translate-x-1/2 opacity-20"></div>
+<div class="relative z-10 flex-1">
+<h2 class="text-3xl font-black tracking-tight mb-2">Langganan Info Harga Murah?</h2>
+<p class="opacity-90">Dapatkan update stok dan promo sembako mingguan langsung di WhatsApp Anda.</p>
+</div>
+<div class="relative z-10 w-full md:w-auto">
+<form class="flex flex-col sm:flex-row gap-3" onsubmit="event.preventDefault();">
+<input class="bg-white/10 border-white/20 rounded-lg px-6 py-3 placeholder:text-white/60 focus:ring-white focus:outline-none" placeholder="Nomor WhatsApp" type="text"/>
+<button class="bg-white text-primary font-bold px-8 py-3 rounded-lg shadow-md hover:bg-zinc-100 transition-all active:scale-95">Daftar Sekarang</button>
+</form>
+</div>
+</div>
+</section>
+</main>
+<footer class="w-full mt-auto py-12 border-t border-zinc-200 bg-zinc-100">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-8 px-4 md:px-12 max-w-7xl mx-auto">
+<div class="flex flex-col gap-4">
+<a class="text-lg font-bold text-primary" href="#">Toko Sembako DAN 27</a>
+<p class="text-xs font-normal text-zinc-500">Penyedia kebutuhan pokok rumah tangga terlengkap, termurah, dan terpercaya sejak 2026 LAYANAN KAMI INI TIDAK BISA CECKOUT DI DALAM WEB,WEB KAMI INI LANGSUNG WA.</p>
+</div>
+<div class="flex flex-col gap-3">
+<h4 class="text-xs font-bold uppercase tracking-widest text-zinc-900">Layanan</h4>
+<div class="flex flex-col gap-2">
+<a class="text-xs font-normal text-zinc-500 hover:text-zinc-900 transition-colors duration-200" href="#">Hubungi Kami(085816266229</a>
+<a class="text-xs font-normal text-zinc-500 hover:text-zinc-900 transition-colors duration-200" href="#">Cara Belanja</a>
+</div>
+</div>
+<div class="flex flex-col gap-3">
+<h4 class="text-xs font-bold uppercase tracking-widest text-zinc-900">085816266229</h4>
+<div class="flex flex-col gap-2">
+<a class="text-xs font-normal text-zinc-500 hover:text-zinc-900 transition-colors duration-200 flex items-center gap-2" href="#">
+<span class="material-symbols-outlined text-sm">call</span> 085816266229
+                    </a>
+</div>
+</div>
+<div class="flex flex-col gap-4">
+<h4 class="text-xs font-bold uppercase tracking-widest text-zinc-900">Metode Pembayaran</h4>
+<div class="flex flex-wrap gap-2 opacity-50 grayscale hover:grayscale-0 transition-all">
+<span class="bg-zinc-300 w-10 h-6 rounded flex items-center justify-center text-[8px] font-bold">DANA</span>
+<span class="bg-zinc-300 w-10 h-6 rounded flex items-center justify-center text-[8px] font-bold">COD</span>
+</div>
+</div>
+</div>
+<div class="max-w-7xl mx-auto px-4 md:px-12 mt-12 pt-8 border-t border-zinc-200">
+<p class="text-xs font-normal text-zinc-500">© 2026 Toko Sembako DAN 27. All rights reserved.</p>
+</div>
+</footer>
+</div>
+<!-- CHECKOUT VIEW -->
+<div class="view-section" id="checkout-view">
+<header class="bg-white/80 backdrop-blur-md sticky top-0 z-50 shadow-[0_12px_32px_rgba(143,112,105,0.08)]">
+<div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+<div class="flex items-center gap-4">
+<button class="text-stone-500 hover:text-primary transition-colors flex items-center gap-2" onclick="navigateTo('home')">
+<span class="material-symbols-outlined">arrow_back</span>
+<span class="font-medium">Kembali</span>
+</button>
+<div class="h-6 w-[1px] bg-outline-variant/30 mx-2"></div>
+<button class="block" onclick="navigateTo('home')">
+<h1 class="text-2xl font-black italic tracking-tighter text-stone-900 uppercase hover:text-primary transition-colors">Toko Sembako DAN 27</h1>
+</button>
+</div>
+<div class="hidden md:flex items-center gap-2 text-on-surface-variant text-sm font-medium">
+<span class="text-primary font-bold">Checkout</span>
+<span class="material-symbols-outlined text-xs">chevron_right</span>
+<span class="opacity-50">Payment</span>
+<span class="material-symbols-outlined text-xs opacity-50">chevron_right</span>
+<span class="opacity-50">Success</span>
+</div>
+</div>
+</header>
+<main class="max-w-7xl mx-auto w-full px-6 py-12">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+<!-- Left Column: Shipping & Payment -->
+<div class="lg:col-span-7 space-y-12">
+<!-- Shipping Information -->
+<section>
+<div class="flex items-center gap-3 mb-8">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">local_shipping</span>
+<h2 class="text-2xl font-bold tracking-tight text-stone-900">Shipping Information</h2>
+</div>
+<div class="bg-surface-container-low p-8 rounded-xl space-y-6">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="space-y-2">
+<label class="block text-xs font-bold tracking-widest text-on-surface-variant uppercase">Full Name</label>
+<input class="w-full bg-surface-container-high border-2 border-transparent rounded-lg px-4 py-3 focus:ring-0 focus:border-primary transition-all text-on-surface" type="text" value="Budi Santoso"/>
+</div>
+<div class="space-y-2">
+<label class="block text-xs font-bold tracking-widest text-on-surface-variant uppercase">Phone Number</label>
+<input class="w-full bg-surface-container-high border-2 border-transparent rounded-lg px-4 py-3 focus:ring-0 focus:border-primary transition-all text-on-surface" type="tel" value="+62 812 3456 7890"/>
+</div>
+</div>
+<div class="space-y-2">
+<label class="block text-xs font-bold tracking-widest text-on-surface-variant uppercase">Delivery Address</label>
+<textarea class="w-full bg-surface-container-high border-2 border-transparent rounded-lg px-4 py-3 focus:ring-0 focus:border-primary transition-all text-on-surface" rows="3">Jl. Merdeka No. 27, RT 01 RW 05, Kelurahan Gambir, Jakarta Pusat</textarea>
+</div>
+</div>
+</section>
+<!-- Payment Methods -->
+<section>
+<div class="flex items-center gap-3 mb-8">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">account_balance_wallet</span>
+<h2 class="text-2xl font-bold tracking-tight text-stone-900">Payment Method</h2>
+</div>
+<div class="space-y-8">
+<div>
+<h3 class="text-sm font-bold text-on-surface-variant uppercase tracking-wider mb-4">DANA</h3>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<label class="relative group cursor-pointer block">
+<input checked="" class="peer sr-only" name="payment" type="radio"/>
+<div class="flex items-center p-4 bg-surface-container-lowest border-2 border-transparent peer-checked:border-primary peer-checked:bg-primary/5 rounded-xl transition-all shadow-sm group-hover:border-primary/30">
+<div class="w-12 h-8 bg-stone-100 rounded flex items-center justify-center mr-4">
+<span class="text-[10px] font-black text-stone-400">DANA</span>
+</div>
+<span class="font-semibold text-stone-900">NOMOR DANA(085816266229</span>
+<span class="material-symbols-outlined ml-auto text-primary opacity-0 peer-checked:opacity-100 transition-opacity">check_circle</span>
+</div>
+</label>
+</div>
+</div>
+</div>
+</section>
+</div>
+<!-- Right Column: Order Summary -->
+<div class="lg:col-span-5 sticky top-32">
+<div class="bg-surface-container-lowest rounded-2xl p-8 shadow-[0_12px_48px_rgba(143,112,105,0.12)] overflow-hidden relative border border-stone-100">
+<div class="absolute top-0 right-0 w-32 h-32 bg-primary/5 rounded-full -mr-16 -mt-16 blur-3xl"></div>
+<div class="flex items-center justify-between mb-8">
+<h2 class="text-xl font-bold tracking-tight text-stone-900">Order Summary</h2>
+<span class="bg-primary/10 text-primary text-[10px] font-bold px-2 py-1 rounded uppercase tracking-wider">1 Item</span>
+</div>
+<div class="space-y-6 mb-8" id="checkout-item-details">
+<!-- Dynamic content populated by JS -->
+</div>
+<div class="border-t border-dashed border-outline-variant/50 pt-6 space-y-3">
+<div class="flex justify-between text-on-surface-variant">
+<span class="text-sm font-medium" id="checkout-subtotal-label">Subtotal</span>
+<span class="font-semibold text-stone-900" id="checkout-subtotal-value">Rp 0</span>
+</div>
+<div class="flex justify-between text-on-surface-variant">
+<div class="flex items-center gap-1">
+<span class="text-sm font-medium">Shipping Fee</span>
+<span class="material-symbols-outlined text-[14px] cursor-help">info</span>
+</div>
+<span class="font-semibold text-stone-900">Rp 15.000</span>
+</div>
+<div class="flex justify-between items-center pt-4 mt-2">
+<span class="text-lg font-black tracking-tight text-stone-900">Total Amount</span>
+<span class="text-3xl font-black text-primary tracking-tighter" id="checkout-total-value">Rp 0</span>
+</div>
+</div>
+<button class="w-full mt-10 bg-gradient-to-br from-primary to-primary-container text-white py-5 rounded-xl font-bold text-lg shadow-[0_8px_20px_rgba(178,34,4,0.3)] hover:shadow-[0_12px_28px_rgba(178,34,4,0.4)] hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] transition-all flex items-center justify-center gap-3 group" onclick="window.open('https://wa.me/6285816266229?text=Halo%20saya%20ingin%20checkout%20pesanan','_blank')">
+<span>Konfirmasi &amp; Bayar</span>
+<span class="material-symbols-outlined transition-transform group-hover:translate-x-1">arrow_forward_ios</span>
+</button>
+<div class="flex items-center justify-center gap-2 mt-6 opacity-60">
+<span class="material-symbols-outlined text-sm">lock</span>
+<p class="text-[10px] text-on-surface-variant font-bold uppercase tracking-[0.2em]">Secure SSL Encrypted</p>
+</div>
+</div>
+</div>
+</div>
+</main>
+<footer class="bg-stone-100 mt-20 border-t-0">
+<div class="max-w-7xl mx-auto px-6 py-12 flex flex-col md:flex-row justify-between items-center gap-6">
+<div class="flex flex-col items-center md:items-start">
+<button class="text-lg font-bold text-stone-900 uppercase tracking-tighter italic hover:text-primary transition-colors" onclick="navigateTo('home')">The Kinetic Marketplace</button>
+<p class="font-sans text-sm tracking-wide text-stone-600 mt-1">© 2026 Toko Sembako DAN 27. Curated for the bold.</p>
+</div>
+<div class="flex gap-8">
+<a class="text-stone-500 hover:text-primary text-sm font-medium transition-colors hover:underline" href="#">Privacy Policy</a>
+<a class="text-stone-500 hover:text-primary text-sm font-medium transition-colors hover:underline" href="#">Terms of Service</a>
+</div>
+</div>
+</footer>
+</div>
+<script>
+    function navigateTo(viewId) {
+        document.querySelectorAll('.view-section').forEach(view => {
+            view.classList.remove('active');
+        });
+        document.getElementById(viewId + '-view').classList.add('active');
+        window.scrollTo(0, 0);
+    }
+
+    function buyProduct(name, description, price, imageUrl) {
+        const itemContainer = document.getElementById('checkout-item-details');
+        const qty = 1;
+        const shippingFee = 15000;
+        const total = (price * qty) + shippingFee;
+
+        // Update Summary HTML
+        itemContainer.innerHTML = `
+            <div class="flex gap-6 p-4 bg-surface-container-low rounded-xl border border-stone-100/50">
+                <div class="w-24 h-24 bg-white rounded-lg flex-shrink-0 overflow-hidden shadow-sm">
+                    <img class="w-full h-full object-cover" src="${imageUrl}" alt="${name}">
+                </div>
+                <div class="flex-grow flex flex-col justify-center">
+                    <h4 class="font-bold text-stone-900 text-lg leading-tight mb-1">${name}</h4>
+                    <p class="text-sm text-on-surface-variant font-medium mb-2">${description}</p>
+                    <div class="flex items-center gap-3">
+                        <span class="text-xs font-bold text-stone-500 bg-stone-200/50 px-2 py-0.5 rounded">Qty: ${qty}</span>
+                        <span class="text-primary font-black">Rp ${price.toLocaleString('id-ID')}</span>
+                    </div>
+                </div>
+            </div>
+        `;
+
+        // Update Totals
+        document.getElementById('checkout-subtotal-label').innerText = `Subtotal (${qty} x Rp ${price.toLocaleString('id-ID')})`;
+        document.getElementById('checkout-subtotal-value').innerText = `Rp ${ (price * qty).toLocaleString('id-ID') }`;
+        document.getElementById('checkout-total-value').innerText = `Rp ${ total.toLocaleString('id-ID') }`;
+
+        // Navigate
+        navigateTo('checkout');
+    }
+</script>
+</body></html>
